@@ -1,0 +1,139 @@
+:root {
+  --text: #1f2328;
+  --muted: #57606a;
+  --accent: #2b5fd9;
+  --bg-soft: #f5f6f8;
+  --border: #d8dee4;
+  --maxw: 960px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  background: #fff;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.hero {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 56px 20px 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  line-height: 1.25;
+  margin: 0 0 24px;
+  font-weight: 600;
+}
+.acronym { color: var(--accent); }
+
+.authors, .affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  margin: 0;
+}
+.authors { font-size: 1.15rem; }
+.affiliations { color: var(--muted); margin-top: 6px; }
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #363636;
+  color: #fff;
+  font-weight: 500;
+}
+.button:hover { background: #111; text-decoration: none; }
+.button svg { width: 18px; height: 18px; }
+.button.disabled { background: #b7bcc2; cursor: default; }
+
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section { margin: 40px 0; }
+
+h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 7;
+  background: var(--bg-soft);
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  padding: 20px;
+  text-align: center;
+}
+
+.abstract { text-align: justify; }
+
+.bib-header {
+  position: relative;
+}
+#copy-bib {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+#copy-bib:hover { background: var(--bg-soft); }
+
+pre {
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 32px 20px 48px;
+}
+
+@media (max-width: 720px) {
+  .wide-only { display: none; }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhGS: Post-Hoc Pruning and Refinement of Single-View Feed-Forward 3D Gaussian Reconstructions</title>
+  <meta name="description" content="PhGS: a backbone-agnostic post-hoc pruning and recurrent refinement pipeline for single-view feed-forward 3D Gaussian Splatting.">
+  <meta property="og:title" content="PhGS: Post-Hoc Pruning and Refinement of Single-View Feed-Forward 3D Gaussian Reconstructions">
+  <meta property="og:description" content="Backbone-agnostic compaction for single-view feed-forward 3DGS.">
+  <meta property="og:image" content="static/images/teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="title"><span class="acronym">PhGS</span>: Post-Hoc Pruning and Refinement of<br class="wide-only"> Single-View Feed-Forward 3D Gaussian Reconstructions</h1>
+
+  <p class="authors">
+    <span><a href="https://yagarin10-max.github.io/">Rinto Yagawa</a><sup>1</sup></span>
+    <span>Han Cheng<sup>2</sup></span>
+    <span><a href="https://schmalstieg.github.io/">Dieter Schmalstieg</a><sup>2</sup></span>
+    <span><a href="https://hs-keio.github.io/">Hideo Saito</a><sup>1</sup></span>
+    <span><a href="https://mugichoko445.github.io/">Shohei Mori</a><sup>2,1</sup></span>
+  </p>
+  <p class="affiliations">
+    <span><sup>1</sup>Keio University</span>
+    <span><sup>2</sup>University of Stuttgart</span>
+  </p>
+
+  <nav class="links">
+    <a class="button" href="https://arxiv.org/abs/2609.20623" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      arXiv
+    </a>
+    <span class="button disabled" title="Code will be released soon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Code (coming soon)
+    </span>
+  </nav>
+</header>
+
+<main>
+  <section class="teaser">
+    <img src="static/images/teaser.png" alt="PhGS teaser figure"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Teaser figure: place it at docs/static/images/teaser.png'}))">
+  </section>
+
+  <section>
+    <h2>Abstract</h2>
+    <p class="abstract">
+      Recent single-view feed-forward 3D Gaussian Splatting (3DGS) generation predicts a fixed number of Gaussians per camera ray, introducing severe spatial redundancy. Most existing compaction strategies target multi-view setups to exploit cross-view consistency and are incompatible with single-image models. Instead of retraining the base feed-forward network to directly output compact representations, our insight is to keep the base models frozen and apply post-hoc pruning and recurrent refinement to the generated Gaussians. Consequently, we propose a backbone-agnostic compaction pipeline for single-view feed-forward 3DGS that couples an importance-score-based pruning mechanism with a trainable, lightweight recurrent refinement module, which iteratively updates the surviving primitives to restore image quality.
+      Our results demonstrate seamless integration with existing baselines while preserving novel-view rendering fidelity and achieving high memory reduction.
+      Furthermore, our method supports flexible inference-time keep ratios for application needs.
+    </p>
+  </section>
+
+  <section>
+    <div class="bib-header">
+      <h2>BibTeX</h2>
+      <button id="copy-bib" type="button">Copy</button>
+    </div>
+<pre id="bibtex"><code>@article{yagawa2026phgs,
+  title   = {PhGS: Post-Hoc Pruning and Refinement of Single-View Feed-Forward 3D Gaussian Reconstructions},
+  author  = {Yagawa, Rinto and Cheng, Han and Schmalstieg, Dieter and Saito, Hideo and Mori, Shohei},
+  journal = {arXiv preprint arXiv:2609.20623},
+  year    = {2026}
+}</code></pre>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Rinto Yagawa et al.</p>
+</footer>
+
+<script>
+  document.getElementById('copy-bib').addEventListener('click', async (e) => {
+    await navigator.clipboard.writeText(document.getElementById('bibtex').innerText);
+    e.target.textContent = 'Copied!';
+    setTimeout(() => (e.target.textContent = 'Copy'), 1500);
+  });
+</script>
+</body>
+</html>
