@@ -1,0 +1,4 @@
+version: v1
+backbone: vitl14
+# Local clone of https://github.com/lpiccinelli-eth/UniDepth (commit 8d8cfe4, see README)
+hub_path: third_party/UniDepth

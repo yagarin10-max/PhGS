@@ -1,0 +1,6 @@
+# PyTorch for CUDA 11.8 (install with: --extra-index-url https://download.pytorch.org/whl/cu118)
+numpy==1.26.4
+torch==2.2.2
+torchvision==0.17.2
+torchaudio==2.2.2
+xformers==0.0.25.post1

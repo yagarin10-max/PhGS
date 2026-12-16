@@ -1,0 +1,33 @@
+name: re10k-full
+# Relative paths are resolved against the repository root (see README: Data).
+data_path: data/RealEstate10K            # Flash3D's RE10K metadata + COLMAP point clouds (*.pickle.gz, pcl.*.tar)
+depth_path:
+unpack_pcl_tar: false
+preload_depths: false
+ransac_on_the_fly: false
+test_split_path: splits/re10k_mine_filtered/test_files.txt   # evaluation (Flash3D test split)
+val_split_path: splits/re10k_mine_filtered/val_files.txt     # validation during training
+exclude_split_paths:   # training never uses the source frames of these splits
+  - splits/re10k_mine_filtered/val_files.txt
+  - splits/re10k_mine_filtered/test_files.txt
+pixelsplat_data_path: data/re10k          # pixelSplat's RE10K chunks ({train,test}/*.torch + index.json)
+height: 256
+width: 384
+
+znear: 0.01
+zfar: 100.0
+max_fov: 100.0
+
+from_tar: false
+copy_to_local: false   # true: copy/extract pcl.*.tar to $TMPDIR first (faster on network storage)
+color_aug: false
+skip_bad_shape: true
+dilation: random
+max_dilation: 15
+pad_border_aug: 32
+crop_border: true   # evaluation: score the central 90% of the image (5% border removed), as in Flash3D
+subset: -1  # use subset frames for small set overfitting
+
+frame_sampling_method: random
+scale_pose_by_depth: true
+

@@ -1,0 +1,15 @@
+mse:
+  weight: 1.0
+  type: l1
+
+ssim:
+  weight: 0.85
+
+lpips:
+  weight: 0.01
+  apply_after_step: 50000
+
+# Recurrent refinement (used when rrm.enabled): total = sum_t gamma^(T-t) (L_src + tgt_weight * L_tgt)
+gamma: 0.9
+tgt_weight: 0.5               # lambda_tgt
+tgt_warmup_steps: [10000, 20000]  # lambda_tgt = 0 before the first step, 0.1 until the second

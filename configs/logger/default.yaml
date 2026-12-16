@@ -1,0 +1,15 @@
+# Logger configuration
+defaults:
+  - _self_
+
+# Options: "tensorboard" (default, used for the paper) or "wandb"
+type: "tensorboard"
+
+# TensorBoard specific settings
+tensorboard:
+  log_dir: "logs"
+
+# Weights & Biases specific settings
+wandb:
+  project: null  # Will use exp_name if null
+  entity: null   # Your W&B username/team

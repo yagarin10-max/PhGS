@@ -1,0 +1,59 @@
+# @package _global_
+# PhGS on SHARP (RealEstate10K). Used by train_sharp.py / evaluate_sharp.py.
+# SHARP has its own predictor and renderer (gsplat); only the dataset, the
+# pruning / RRM options and the loss weights are shared with Flash3D/Niagara.
+
+defaults:
+  - override /dataset: re10k-full
+  - _self_
+
+config:
+  exp_name: sharp_re10k
+
+data_loader:
+  batch_size: 1     # B=1: RE10K image sizes differ between scenes
+  num_workers: 4
+
+optimiser:
+  learning_rate: 1.0e-4
+  max_steps: 30001
+  num_epochs: 1000
+
+train:
+  ema:
+    use: false
+
+run:
+  log_frequency: 50
+  save_frequency: 5000
+  val_frequency: 2000
+  random_seed: 42
+
+# PhGS: pruning + recurrent refinement (SHARP has no padded grid, so
+# prune.observed_only has no effect; prune.score is fixed to edge_opacity)
+prune:
+  enabled: true
+rrm:
+  enabled: true
+
+loss:
+  mse:            # SHARP: true MSE (Flash3D/Niagara use L1)
+    weight: 1.0
+    type: l2
+  lpips:
+    weight: 0.5
+
+sharp:
+  checkpoint: null      # SHARP predictor weights; null -> download via torch.hub
+  lpips_net: vgg
+  max_frame_dist: 30    # max |src - tgt| frame distance for training pairs
+
+eval:
+  checkpoint: null      # RRM weights (required when rrm.enabled)
+  t_values: [0, 1, 2, 3, 4]       # report metrics after each of these iterations
+  crop_border: true               # 5% border crop, as for Flash3D / Niagara
+  metric_resolution: [256, 384]   # metrics at the Flash3D / Niagara resolution
+  tgt_kinds: [src, tgt5, tgt10, tgtrand]
+  lpips_net: vgg
+  save_viz: false
+  save_ply: false

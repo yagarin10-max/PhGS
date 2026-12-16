@@ -1,0 +1,60 @@
+# @package _global_
+# PhGS on Flash3D (RealEstate10K).
+config:
+  exp_name: flash3d_re10k
+
+defaults:
+  - override /dataset: re10k-full
+  - override /model: gaussian
+  - override /loss: [regularization, reconstruction]
+
+train:
+  scale_pose_by_depth: true
+  use_gt_poses: true
+
+model:
+  name: unidepth
+  gauss_novel_frames: [-1, 1, 2]
+  renderer_w_pose: true
+  scale_with_depth: false
+  opacity_scale: 1.0
+  depth_scale: 0.1
+  xyz_scale: 0.2
+  max_depth: 20
+  depth_cond: true
+
+# PhGS: pruning + recurrent refinement on top of the frozen backbone.
+# The backbone weights are loaded from pretrain_ckpt.
+pretrain_ckpt: checkpoints/model_re10k_v2.pth   # python -m misc.download_pretrained_models flash3d
+prune:
+  enabled: true
+rrm:
+  enabled: true
+
+# Training settings used in the paper (RRM only; the backbone is frozen)
+data_loader:
+  batch_size: 2
+  num_workers: 8
+optimiser:
+  learning_rate: 1.0e-4
+  scheduler_lambda_step_size: 500000
+  max_steps: 30001
+  num_epochs: 1000
+run:
+  val_frequency: 2000
+  save_frequency: 5000
+loss:
+  mse:            # photometric term; type l1 as used for Flash3D/Niagara
+    weight: 1.0
+    type: l1
+  ssim:
+    weight: 0.0
+  lpips:
+    weight: 0.5
+    apply_after_step: 0
+  gauss_scale:
+    weight: 0.0
+  gauss_offset:
+    weight: 0.0
+logger:
+  type: tensorboard

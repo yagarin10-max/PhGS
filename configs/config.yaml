@@ -1,0 +1,70 @@
+defaults:
+  - _self_
+  - hydra: defaults
+  - model: gaussian
+  - dataset: re10k-full
+  - loss: [reconstruction]
+  - logger: default
+
+config:
+  exp_name: "debug"
+  file: "config.yaml"
+
+data_loader:
+  batch_size: 2
+  num_workers: 0
+
+train:
+  logging: true
+  mixed_precision: #32-true, 16-mixed
+  num_gpus: 1
+  load_weights_folder:
+  ema:
+    use: true
+    update_every: 10
+    update_after_step: 100
+    beta: 0.9999
+
+optimiser:
+  learning_rate: 1e-4
+  num_epochs: 40
+  max_steps: 31000
+  scheduler_lambda_step_size: 60000
+
+run:
+  resume_ckpt: null
+  dirpath: null
+  debug: false
+  random_seed: 42
+  git_hash: null
+  log_frequency: 250
+  save_frequency: 5000
+  val_frequency: 5000
+  num_keep_ckpts: 5
+
+eval:
+  save_vis: false
+  save_vis_on_val: false #true
+  max_samples: null
+
+# Importance-score-based pruning (paper Sec. 3.1), see misc/pruning.py
+prune:
+  enabled: false
+  keep_ratio: 0.5          # r
+  mask: im                 # im (Importance Mask) | rm (Random Mask baseline)
+  score: edge_opacity      # edge_opacity (Eq. 1) | edge | opacity | entropy (ablation, Table 5)
+  edge_weight: 2.0         # lambda_edge (lambda_op = 1)
+  selection: sample        # sample (weighted, without replacement; used in the paper) | topk
+  observed_only: true      # select Gaussians inside the source image first
+  seed_offset: 0           # shifts the per-image sampling seed
+  train_keep_ratios: null  # krMix (Sec. 4.4): e.g. [0.25, 0.5, 0.75] samples r uniformly
+                           # from this list at every training step; null = always keep_ratio
+
+# Recurrent refinement module (paper Sec. 3.2-3.3)
+rrm:
+  enabled: false
+  iterations: 4            # T at evaluation
+  train_iterations: [1, 4] # T ~ U{min..max} per training step
+  hidden_state: true       # hidden state Z (false = "w/o hidden-state", Table 5)
+  src_error: true          # source-view error feature E (false = "w/o src view error", Table 5)
+  grad_clip: 0.5
